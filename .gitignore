@@ -8,6 +8,20 @@
 best_model.h5
 modelbarukecil.tflite
 
-# Data
+# Python cache
 __pycache__/
 *.pyc
+*.pyo
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
