@@ -1,0 +1,22 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# System deps for TF
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgl1-mesa-glx libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+# ML packages
+RUN pip install --no-cache-dir \
+    tensorflow==2.15.0 \
+    kagglehub \
+    scikit-learn \
+    numpy \
+    matplotlib \
+    huggingface_hub
+
+COPY train_and_push_model.py .
+COPY docker_train.sh .
+
+CMD ["bash", "docker_train.sh"]

@@ -1,0 +1,16 @@
+{
+  "labels": [
+    "Normal",
+    "Pneumonia"
+  ],
+  "threshold": 0.382,
+  "input_size": [
+    1,
+    224,
+    224,
+    3
+  ],
+  "backbone": "MobileNetV2",
+  "model_type": "float32",
+  "version": "v2026-11-20"
+}

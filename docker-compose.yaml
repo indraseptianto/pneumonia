@@ -1,0 +1,33 @@
+services:
+  fastapi:
+    build:
+      context: ./services/fastapi
+      dockerfile: Dockerfile
+    container_name: pneumonia-fastapi
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9000:8000"
+    environment:
+      - PORT=8000
+    networks:
+      - app-network
+
+  streamlit:
+    build:
+      context: ./services/streamlit
+      dockerfile: Dockerfile
+    container_name: pneumonia-streamlit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9001:8501"
+    environment:
+      - FASTAPI_URL=http://fastapi:8000/predict
+      - FASTAPI_URL_BATCH=http://fastapi:8000/predict/batch
+    depends_on:
+      - fastapi
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

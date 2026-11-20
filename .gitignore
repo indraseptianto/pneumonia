@@ -1,0 +1,13 @@
+# Virtual environment
+.venv_train/
+
+# Model files (too large for git)
+*.h5
+*.tflite
+*.keras
+best_model.h5
+modelbarukecil.tflite
+
+# Data
+__pycache__/
+*.pyc
