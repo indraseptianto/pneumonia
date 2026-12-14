@@ -97,11 +97,6 @@ with st.container():
         with r4:
             whatsapp_url = get_config("WHATSAPP_URL", "https://wa.me/6287781396076")
             st.link_button("💬", url=whatsapp_url, help="Contact WhatsApp", use_container_width=True)
-        with r5:
-            if "dark_mode" not in st.session_state:
-                st.session_state["dark_mode"] = False
-            dark_mode = st.toggle("🌙", value=st.session_state["dark_mode"], key="dark_mode_toggle", help="Toggle Dark Mode")
-            st.session_state["dark_mode"] = dark_mode
 
 # Add header styling
 st.markdown("""
@@ -233,21 +228,21 @@ with result_col:
 st.markdown(f"""
 <style>
     .main {{
-        background: {'linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%)' if st.session_state.get('dark_mode', False) else 'linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%)'};
+        background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
         min-height: 100vh;
-        color: {'#ffffff' if st.session_state.get('dark_mode', False) else '#000000'};
+        color: #000000;
     }}
     .stFileUploader {{
-        background: {'#333333' if st.session_state.get('dark_mode', False) else '#ffffff'};
-        border: 2px dashed {'#555555' if st.session_state.get('dark_mode', False) else '#2196f3'};
+        background: #ffffff;
+        border: 2px dashed #2196f3;
         border-radius: 10px;
         padding: 20px;
         text-align: center;
         transition: all 0.3s ease;
     }}
     .stFileUploader:hover {{
-        border-color: {'#777777' if st.session_state.get('dark_mode', False) else '#1976d2'};
-        background: {'#444444' if st.session_state.get('dark_mode', False) else '#f8f9fa'};
+        border-color: #1976d2;
+        background: #f8f9fa;
     }}
     .result-section {{
         margin: 15px 0;
@@ -263,19 +258,19 @@ st.markdown(f"""
     .metric-value {{
         font-size: 1.2em;
         font-weight: bold;
-        color: {'#64b5f6' if st.session_state.get('dark_mode', False) else '#2196f3'};
+        color: #2196f3;
     }}
     .progress-bar {{
         width: 100%;
         height: 20px;
-        background: {'#555555' if st.session_state.get('dark_mode', False) else '#e0e0e0'};
+        background: #e0e0e0;
         border-radius: 10px;
         overflow: hidden;
         margin: 10px 0;
     }}
     .progress-fill {{
         height: 100%;
-        background: linear-gradient(90deg, {'#64b5f6, #90caf9' if st.session_state.get('dark_mode', False) else '#2196f3, #21cbf3'});
+        background: linear-gradient(90deg, #2196f3, #21cbf3);
         width: 0%;
         transition: width 0.3s ease;
     }}
