@@ -12,5 +12,5 @@
   ],
   "backbone": "MobileNetV2",
   "model_type": "float32",
-  "version": "v2026-12-15"
+  "version": "v2027-01-01"
 }
